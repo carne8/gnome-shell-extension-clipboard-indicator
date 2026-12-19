@@ -617,6 +617,7 @@ const ClipboardIndicator = GObject.registerClass({
         menuItem.connect('activate', () => {
             if (PASTE_ON_SELECT) {
                 this.#pasteItem(menuItem);
+                this.extension.clipboard.set_text(CLIPBOARD_TYPE, menuItem);
                 this._onMenuItemSelectedAndMenuClose(menuItem, false);
             } else {
                 this._onMenuItemSelectedAndMenuClose(menuItem, true);
@@ -672,6 +673,7 @@ const ClipboardIndicator = GObject.registerClass({
                 case Clutter.KEY_Return:
                     if (PASTE_ON_SELECT) {
                         this.#pasteItem(menuItem);
+                        this.extension.clipboard.set_text(CLIPBOARD_TYPE, menuItem);
                         this._onMenuItemSelectedAndMenuClose(menuItem, false);
                     } else {
                         this._onMenuItemSelectedAndMenuClose(menuItem, true);
@@ -1133,7 +1135,7 @@ const ClipboardIndicator = GObject.registerClass({
                 clearInterval(this._timerIntervalId);
                 this._timerIntervalId = null;
             }
-            
+
             const timeoutMs = (NEXT_HISTORY_CLEAR - currentTime) * 1000;
             this._historyClearTimeoutId = setTimeout(() => {
                 this._clearHistory(true);
